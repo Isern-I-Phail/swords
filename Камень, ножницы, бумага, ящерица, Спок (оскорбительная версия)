@@ -1,0 +1,72 @@
+import random
+
+tbbt = ("Добро пожаловать в игру под названием"
+        "\nКАМЕНЬ, НОЖНИЦЫ, БУМАГА, ЯЩЕРИЦА, СПОК"
+        "\nПожалуйста, введите в поле ниже на кириллице:"
+        "\n К - если выбираете камень,"
+        "\n Н - если ножницы,"
+        "\n Б - бумагу,"
+        "\n Я - ящерицу"
+        "\n С - Спока."
+        "\nЕсли правила игры вам неизвестны, можно загуглить."
+        "\nНачинаем")
+print(tbbt)
+
+it_begins = input("Начнем? Y/N: ")
+print('У тебя нет выбора. Бугагашенька:)')
+spisok_yopta = ["К", "Н", "Б", "Я", "С"]
+while it_begins != "STOP!!! PLEASE, STOP!!!!":
+    start = input('Введите свой ответ: ')
+    if start not in spisok_yopta:
+        print('Попробуй еще раз')
+    else:
+        the_game = ['К', "Н", "Б", "Я", "С"]
+        randomizer = random.choice(the_game)
+        print(randomizer)
+        if randomizer == start:
+            print ('Ничья. Уходи.')
+            break
+        elif randomizer == 'К' and start == 'Н':
+            print('Камень разбивает ножницы, лошара. Ты продул')
+        elif randomizer == 'К' and start == 'Б':
+            print('Сволочь.')
+        elif randomizer == 'К' and start == 'Я':
+            print('Камень давит ящерицу, лошара. Ты продул')
+        elif randomizer == 'К' and start == 'С':
+            print('Сволочь.')
+
+        elif randomizer == 'Н' and start == 'К':
+            print('Сволочь')
+        elif randomizer == 'Н' and start == 'Б':
+            print('Ножницы режут бумагу, лошара. Ты продул')
+        elif randomizer == 'Н' and start == 'Я':
+            print('Ножницы отрезают голову ящерице, лошара. Ты продул')
+        elif randomizer == 'Н' and start == 'С':
+            print('Сволочь.')
+
+        elif randomizer == 'Б' and start == 'К':
+            print('Бумага кроет камень, лошара. Ты продул')
+        elif randomizer == 'Б' and start == 'Н':
+            print('Сволочь.')
+        elif randomizer == 'Б' and start == 'Я':
+            print('Сволочь.')
+        elif randomizer == 'Б' and start == 'С':
+            print('На бумаге написаны улики против Спока, лошара. Ты продул')
+
+        elif randomizer == 'Я' and start == 'К':
+            print('Сволочь.')
+        elif randomizer == 'Я' and start == 'Н':
+            print('Сволочь.')
+        elif randomizer == 'Я' and start == 'Б':
+            print('Ящерица ест бумагу, лошара. Ты продул')
+        elif randomizer == 'Я' and start == 'С':
+            print('Ящерица травит Спока, лошара. Ты продул')
+
+        elif randomizer == 'С' and start == 'К':
+            print('Спок испаряет камень, лошара. Ты продул')
+        elif randomizer == 'С' and start == 'Н':
+            print('Спок ломает ножницы, лошара. Ты продул')
+        elif randomizer == 'С' and start == 'Б':
+            print('Сволочь.')
+        elif randomizer == 'С' and start == 'Я':
+            print('Сволочь.')
